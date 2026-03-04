@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorFi Merge - File Merger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="particles" id="particles"></div>
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">ColorFi Merge</span>
+            </div>
+            <p class="tagline">Merge any files into ONE single file</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <div class="drop-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h2>Drop files here</h2>
+                    <p>or click to browse</p>
+                    <span class="supported">Any file type supported</span>
+                </div>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+
+            <!-- File List -->
+            <div class="file-list-section" id="fileListSection">
+                <div class="section-header">
+                    <h3>Uploaded Files <span class="file-count" id="fileCount">0</span></h3>
+                    <div class="section-actions">
+                        <button class="btn-small btn-danger" id="clearAllBtn">Clear All</button>
+                    </div>
+                </div>
+                <div class="file-list" id="fileList">
+                    <div class="empty-state" id="emptyState">
+                        <p>No files uploaded yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Format Selection -->
+            <div class="options-panel" id="optionsPanel">
+                <div class="format-section">
+                    <h3>Choose Output Format</h3>
+                    <p class="format-hint">Select what type of merged file you want to download</p>
+                    
+                    <div class="format-grid">
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="zip" checked>
+                            <div class="format-card">
+                                <span class="format-icon">📦</span>
+                                <span class="format-name">ZIP</span>
+                                <span class="format-desc">Compressed folder</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="pdf">
+                            <div class="format-card">
+                                <span class="format-icon">📄</span>
+                                <span class="format-name">PDF</span>
+                                <span class="format-desc">For PDF files</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="txt">
+                            <div class="format-card">
+                                <span class="format-icon">📝</span>
+                                <span class="format-name">TXT</span>
+                                <span class="format-desc">Plain text</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="csv">
+                            <div class="format-card">
+                                <span class="format-icon">📊</span>
+                                <span class="format-name">CSV</span>
+                                <span class="format-desc">Spreadsheet</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="json">
+                            <div class="format-card">
+                                <span class="format-icon">🔗</span>
+                                <span class="format-name">JSON</span>
+                                <span class="format-desc">Data format</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="html">
+                            <div class="format-card">
+                                <span class="format-icon">🌐</span>
+                                <span class="format-name">HTML</span>
+                                <span class="format-desc">Web page</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="docx">
+                            <div class="format-card">
+                                <span class="format-icon">📃</span>
+                                <span class="format-name">DOCX</span>
+                                <span class="format-desc">Word document</span>
+                            </div>
+                        </label>
+                        <label class="format-option">
+                            <input type="radio" name="outputFormat" value="iso">
+                            <div class="format-card">
+                                <span class="format-icon">💿</span>
+                                <span class="format-name">ISO</span>
+                                <span class="format-desc">Disk image</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="mergeBtn" disabled>
+                        <span class="btn-text">Merge Files</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <span class="btn-text">Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="loader">
+                    <div class="loader-ring"></div>
+                    <p id="loadingText">Merging your files...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with <span class="heart">♥</span> for seamless file merging</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
